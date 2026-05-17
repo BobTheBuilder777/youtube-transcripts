@@ -1,6 +1,7 @@
 from transcript import calculate_stats
 from transcript import save_transcript
 from transcript import clean_filename
+from transcript import build_finished_transcript
 
 import tempfile
 import os
@@ -49,3 +50,16 @@ def test_save_transcript():
     assert content == "test_content"  
 
     os.remove(temp_filename)
+
+def test_build_finished_transcript():
+    clean_transcript = "This is a test transcript" 
+    url = "https://www.youtube.com/watch?v=test" 
+    uploader = "Test channel" 
+    title = "Test title"
+
+    finished_transcript, word_count, reading_time = build_finished_transcript(clean_transcript, url, uploader, title)
+
+    assert url in finished_transcript
+    assert uploader in finished_transcript
+    assert title in finished_transcript
+    assert clean_transcript in finished_transcript
