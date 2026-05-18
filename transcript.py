@@ -78,8 +78,8 @@ def fetch_metadata(video_id):           # Function to fetch video title from met
         "quiet": True                   # Suppress output
     }
 
-    with yt_dlp.YoutubeDL(ydl_opts) as ydl:
-        info = ydl.extract_info(url)
+    with yt_dlp.YoutubeDL(ydl_opts) as ydl: # Instantiate the YoutubeDL class from the yt_dlp package
+        info = ydl.extract_info(url)        # call on the extract_info() method from the class
 
     return info["title"],info["uploader"]
 
@@ -119,8 +119,8 @@ def main(output_format="md"):
     video_id = parts[1]
     video_id = video_id.split("&")[0]
 
-    title, uploader = fetch_metadata(video_id)         # Fetch video title
-    clean_title = clean_filename(title)                # make filename safe by removing dangerous characters
+    title, uploader = fetch_metadata(video_id)         # Fetch video title using fetch_metadata()
+    clean_title = clean_filename(title)                # make filename safe by removing dangerous characters using clean_filename()
 
     os.makedirs("transcripts", exist_ok=True)           # make a directory called 'transcripts', only if it does not already exist
     filename = os.path.join("transcripts", f"{clean_title}_{video_id}.{output_format}") # Build the file path
