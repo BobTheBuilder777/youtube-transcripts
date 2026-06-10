@@ -1,8 +1,11 @@
 # YouTube Transcript Generator
 ## Function
-This python program takes as input a youtube video URL and generate header section with the date fetched, video URL, video title, uploader, word count, and estimated reading time.
-The program then generates a video transcript followed by an AI summary with Deepseek V4. 
-To generate a transcript, the program will either download the transcript from youtube if available, and if not, the program will first generate an .mp3 audio file, run it through the Whisper AI model, and then generate the transcript from there. Note that this works best with normal human dialog, and does not work well with songs.
+This is a command-line python program takes as input a youtube video URL and generates the video transcript, and an AI summary of the video.
+It also calculates stats such as word count and estimated reading time, and extracts metadata such as uploader name, video URL, and video title.
+The program then generates a video transcript followed by an AI summary with Deepseek V4 Flash or Pro model. 
+To generate a transcript, the program will use yt-dlp to either download the user uploaded or auto-generated transcript from youtube if available. 
+If no transcript is available the program will first generate an .mp3 audio file with yt-dlp, run it through the Whisper AI model to obtain the transcript. 
+Note that this works best with normal human dialog, and does not work well with songs.
 
 ## Installation
 1. Install the latest version of python
