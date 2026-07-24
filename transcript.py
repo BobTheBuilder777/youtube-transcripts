@@ -59,6 +59,7 @@ def transcribe_with_whisper(video_id):
             "preferredcodec": "mp3",
         }],
         "quiet": True,                          # suppress yt-dlp's own output
+        "cookiesfrombrowser": ("firefox",)
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl:
@@ -75,7 +76,8 @@ def fetch_metadata(video_id):           # Function to fetch video title from met
     url = f"https://www.youtube.com/watch?v={video_id}"
     ydl_opts = {
         "skip_download" : True,         # Don't download anything
-        "quiet": True                   # Suppress output
+        "quiet": True,                   # Suppress output
+        "cookiesfrombrowser": ("firefox",)
     }
 
     with yt_dlp.YoutubeDL(ydl_opts) as ydl: # Instantiate the YoutubeDL class from the yt_dlp package
