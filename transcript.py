@@ -94,6 +94,7 @@ def summarize_transcript(clean_transcript, model="deepseek-v4-flash"):
         model=model,
         messages=[
             {"role":"system", "content": """You are a helpful assistant that summarises video transcripts. 
+            Regardless of the language of the transcript, respond in English (US).
             If the content is educational or informational, produce a structured summary with these sections:
             - Overview: a 2-3 sentence summary of the video
             - Key Concepts: important terms and definitions as bullet points
