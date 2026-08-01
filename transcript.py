@@ -100,6 +100,8 @@ def summarize_transcript(clean_transcript, model="deepseek-v4-flash"):
             - Key Concepts: important terms and definitions as bullet points
             - Main Points: the core ideas and arguments as bullet points
             - Takeaways: actionable insights or things to remember as bullet points
+            - Critique: If claims were made, assess them critically on whether their facts hold up against your knowledge base and if they are engaging in any logical fallacies.
+            Take care to not go overboard and find fault in every statement. If claims were well made, acknowledge it and move on. 
 
             If the content is music, poetry, or non-informational, provide a brief 1-2 sentence description of what it is instead."""},
 
