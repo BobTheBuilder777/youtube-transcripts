@@ -1,6 +1,6 @@
 from datetime import date
 import os
-
+from youtube_transcript_api._errors import RequestBlocked
 from youtube_transcript_api import YouTubeTranscriptApi, NoTranscriptFound, VideoUnavailable, TranscriptsDisabled
 from dotenv import load_dotenv
 from openai import OpenAI
@@ -138,9 +138,10 @@ def main(output_format="md"):
 
     try:
         clean_transcript = fetch_transcript(api, video_id) # call the fetch_trancript() function
-        
-    except (NoTranscriptFound, TranscriptsDisabled):
-        clean_transcript = transcribe_with_whisper(video_id)    
+
+    except (RequestBlocked, NoTranscriptFound, TranscriptsDisabled):
+        print("No captions available — transcribing with Whisper instead.")
+        clean_transcript = transcribe_with_whisper(video_id) 
 
     except VideoUnavailable:
         print(f"This video is unavailable or does not exist")
