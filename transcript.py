@@ -85,7 +85,7 @@ def fetch_metadata(video_id):           # Function to fetch video title from met
 
     return info["title"],info["uploader"]
 
-def summarize_transcript(clean_transcript, model="deepseek-v4-flash"):
+def summarize_transcript(clean_transcript, model="deepseek-flash"):
     client = OpenAI (
         api_key=os.getenv("DEEPSEEK_API_KEY"),
         base_url="https://api.deepseek.com"
